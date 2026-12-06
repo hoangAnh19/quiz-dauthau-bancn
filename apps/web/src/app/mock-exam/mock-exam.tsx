@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import type { Answer, QuizQuestion } from '../../data/question-bank';
 import { trackEvent } from '../analytics';
+import { StudySprint } from './study-sprint';
 
 const letters: Answer[] = ['A', 'B', 'C', 'D'];
 
@@ -80,11 +81,7 @@ export function MockExam({ questions, initialExam }: { questions: QuizQuestion[]
         </aside>
 
         <section className="examCard mockExamCard">
-          {submitted && (
-            <div className="examResult">
-              <strong>{score}/{exam.length} câu đúng</strong>
-            </div>
-          )}
+          {submitted && <StudySprint exam={exam} answers={answers} score={score} />}
           {exam.map((question, index) => (
             <article className="examQuestion" id={`exam-question-${index + 1}`} key={question.id}>
               <h2>{index + 1}. {question.question}</h2>
